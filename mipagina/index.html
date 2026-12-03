@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🔥 HAIL GRASA :v | Bind Mount Maquiavélico</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #090014;
+      background-image:
+        radial-gradient(circle at 20% 20%, #3b0066 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, #004d26 0%, transparent 45%);
+      color: #fff;
+      font-family: "Comic Sans MS", "Impact", sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      text-align: center;
+      padding-bottom: 60px;
+    }
+
+    body.modo-caos {
+      animation: fondoLoco 0.6s infinite linear;
+    }
+
+    @keyframes fondoLoco {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+
+    .cinta {
+      background: #ff0055;
+      color: #ffff00;
+      font-family: Impact, sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      padding: 10px 0;
+      border-bottom: 4px solid #00ff66;
+      overflow: hidden;
+      white-space: nowrap;
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    .cinta span {
+      display: inline-block;
+      padding-left: 100%;
+      animation: deslizar 16s linear infinite;
+    }
+
+    @keyframes deslizar {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    header {
+      margin: 25px auto 15px;
+      max-width: 900px;
+      padding: 20px;
+      border: 4px solid #00ff66;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.78);
+      box-shadow: 0 0 25px #ff00ff, inset 0 0 15px #00ff66;
+    }
+
+    h1 {
+      font-family: Impact, sans-serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      color: #ffff00;
+      text-shadow: 4px 4px 0 #ff0055, -2px -2px 0 #00ffff;
+      letter-spacing: 2px;
+    }
+
+    .subtitulo {
+      margin-top: 10px;
+      font-size: 1.15rem;
+      color: #00ff99;
+    }
+
+    .panel-stats {
+      margin: 20px auto;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: #1a002b;
+      border: 2px dashed #ffff00;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      color: #fff;
+    }
+
+    .badge strong {
+      color: #00ff66;
+      font-size: 1.3rem;
+    }
+
+    .botones {
+      margin: 20px auto 30px;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    button {
+      font-family: Impact, sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: 1px;
+      padding: 12px 22px;
+      border: 3px solid #fff;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.15s;
+      text-shadow: 2px 2px 0 #000;
+      color: #fff;
+    }
+
+    button:active {
+      transform: scale(0.93);
+    }
+
+    .btn-hornear {
+      background: linear-gradient(45deg, #ff6600, #ff0055);
+      box-shadow: 0 0 15px #ff0055;
+    }
+
+    .btn-caos {
+      background: linear-gradient(45deg, #6a00ff, #00ccff);
+      box-shadow: 0 0 15px #6a00ff;
+    }
+
+    .btn-ban {
+      background: #cc0000;
+      box-shadow: 0 0 15px #ff0000;
+    }
+
+    .grid-momos {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    .momo-card {
+      background: #111;
+      border: 4px solid #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.8);
+      transition: transform 0.2s;
+    }
+
+    .momo-card:hover {
+      transform: rotate(-1deg) scale(1.03);
+      border-color: #ffff00;
+    }
+
+    .momo-texto {
+      background: #fff;
+      color: #000;
+      padding: 14px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: bold;
+      font-size: 1.05rem;
+      text-align: left;
+      line-height: 1.4;
+    }
+
+    .momo-escena {
+      background: #000;
+      padding: 26px 14px;
+      border-top: 3px solid #333;
+      position: relative;
+    }
+
+    .pacman-gigante {
+      font-size: 3.4rem;
+      font-family: Impact, sans-serif;
+      color: #ffff00;
+      text-shadow: 3px 3px 0 #ff0055;
+      margin-bottom: 10px;
+      display: inline-block;
+      animation: rebote 1.4s infinite alternate;
+    }
+
+    @keyframes rebote {
+      from { transform: translateY(0) rotate(-5deg); }
+      to { transform: translateY(-8px) rotate(5deg); }
+    }
+
+    .frase-remate {
+      font-family: Impact, sans-serif;
+      font-size: 1.45rem;
+      color: #fff;
+      text-transform: uppercase;
+      text-shadow: 2px 2px 0 #000, -1px -1px 0 #000;
+      letter-spacing: 1px;
+    }
+
+    .marca-agua {
+      position: absolute;
+      bottom: 6px;
+      right: 10px;
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.45);
+      font-family: Impact, sans-serif;
+    }
+
+    .notificacion {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #000;
+      border: 3px solid #00ff66;
+      color: #ffff00;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 1rem;
+      box-shadow: 0 0 20px #00ff66;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 999;
+    }
+
+    .notificacion.visible {
+      opacity: 1;
+    }
+
+    .lluvia-pacman {
+      position: fixed;
+      top: -50px;
+      font-family: Impact, sans-serif;
+      font-weight: bold;
+      pointer-events: none;
+      z-index: 998;
+      animation: caer 2.6s linear forwards;
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    @keyframes caer {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0.2;
+      }
+    }
+
+    footer {
+      margin-top: 40px;
+      color: #bbb;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="cinta">
+    <span>
+      🔥 HAIL GRASA :v +++ HORNEANDO MOMAZOS EN DOCKER CON BIND MOUNT +++ EL FUTURO ES HOY, ¿OÍSTE VIEJO? +++ SI RECARGASTE SIN REINICIAR EL CONTENEDOR ERES UN LINCE Bv +++ :v >:v :'v 🔥
+    </span>
+  </div>
+
+  <header>
+    <h1>⚡ LA GRASA DOCKERIZADA :v ⚡</h1>
+    <p class="subtitulo">
+      Página editada en vivo con Bind Mount — Hecho por <strong>Limas</strong> Bv
+    </p>
+  </header>
+
+  <div class="panel-stats">
+    <div class="badge">Nivel de Grasa: <strong id="puntos">100</strong> :v</div>
+    <div class="badge">Rango actual: <strong id="rango">Lince Novato</strong></div>
+  </div>
+
+  <div class="botones">
+    <button class="btn-hornear" onclick="hornearMomo()">🔥 HORNEAR MOMAZO (+100)</button>
+    <button class="btn-caos" onclick="activarCaos()">☠️ MODO MAQUIAVÉLICO >:v</button>
+    <button class="btn-ban" id="btnBan" onmouseover="huir()" onclick="huir()">🚫 BANEAR ESTA PÁGINA</button>
+  </div>
+
+  <main class="grid-momos">
+    <article class="momo-card">
+      <div class="momo-texto">
+        When haces tu práctica de Docker con Bind Mount :v<br />
+        But editas el index y te queda tremendo momazo recién horneado >:v
+      </div>
+      <div class="momo-escena">
+        <div class="pacman-gigante">Bv</div>
+        <div class="frase-remate">"El futuro es hoy, ¿oíste viejo?"</div>
+        <div class="marca-agua">#HailGrasa</div>
+      </div>
+    </article>
+
+    <article class="momo-card">
+      <div class="momo-texto">
+        When guardas con Ctrl + S y recargas localhost:8082<br />
+        And los cambios salen al instante sin reiniciar el contenedor :0
+      </div>
+      <div class="momo-escena">
+        <div class="pacman-gigante">:V</div>
+        <div class="frase-remate">"¡C MAMUT! +1000 prro"</div>
+        <div class="marca-agua">Nginx 1.27</div>
+      </div>
+    </article>
+
+    <article class="momo-card">
+      <div class="momo-texto">
+        When llevas media hora diciendo que Docker no sirve :'v<br />
+        But te das cuenta que olvidaste guardar el archivo en VS Code
+      </div>
+      <div class="momo-escena">
+        <div class="pacman-gigante">:'v</div>
+        <div class="frase-remate">"Aiuda gfesita, pásame el Clorox"</div>
+        <div class="marca-agua">Un Clásico</div>
+      </div>
+    </article>
+
+    <article class="momo-card">
+      <div class="momo-texto">
+        When el contenedor intenta modificar tu carpeta montada con :ro<br />
+        But está en modo solo lectura (Read-Only)
+      </div>
+      <div class="momo-escena">
+        <div class="pacman-gigante">>:v</div>
+        <div class="frase-remate">"¡Oblígame prro!"</div>
+        <div class="marca-agua">Bind Mount :ro</div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>Hecho por Limas :v | Corriendo en <strong>nginx:1.27</strong> — Ningún contenedor fue lastimado al hornear estos momos.</p>
+  </footer>
+
+  <div class="notificacion" id="toast">¡Momo horneado papu! :v</div>
+
+  <script>
+    let puntos = 100;
+    let caosActivo = false;
+
+    const frases = [
+      "¡C MAMUT! +100 de Grasa :v",
+      "¡Buen momo papu, toma tu like Bv!",
+      "¡C BASTIAN! Sigue horneando >:v",
+      "¡Un clásico de la Grasa prro! :v",
+      "¡Reportado por exceso de calidad, despedite de tu cuenta maquinola!"
+    ];
+
+    const caras = [":v", ">:v", ":'v", "Bv", ":V", "UwU"];
+    const colores = ["#ffff00", "#00ff66", "#ff0055", "#00ffff", "#ff9900"];
+
+    function actualizarRango() {
+      const rango = document.getElementById("rango");
+      if (puntos >= 1000) rango.textContent = "DIOS SUPREMO DE LA GRASA 👑";
+      else if (puntos >= 600) rango.textContent = "Admin Maquiavélico >:v";
+      else if (puntos >= 300) rango.textContent = "Horneador Profesional Bv";
+      else rango.textContent = "Lince Novato";
+    }
+
+    function mostrarToast(texto) {
+      const toast = document.getElementById("toast");
+      toast.textContent = texto;
+      toast.classList.add("visible");
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toast.classList.remove("visible"), 2000);
+    }
+
+    function soltarPacmans(cantidad) {
+      for (let i = 0; i < cantidad; i++) {
+        const el = document.createElement("div");
+        el.className = "lluvia-pacman";
+        el.textContent = caras[Math.floor(Math.random() * caras.length)];
+        el.style.left = Math.random() * 95 + "vw";
+        el.style.fontSize = 24 + Math.random() * 28 + "px";
+        el.style.color = colores[Math.floor(Math.random() * colores.length)];
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2700);
+      }
+    }
+
+    function hornearMomo() {
+      puntos += 100;
+      document.getElementById("puntos").textContent = puntos;
+      actualizarRango();
+      soltarPacmans(8);
+      const frase = frases[Math.floor(Math.random() * frases.length)];
+      mostrarToast(frase);
+    }
+
+    function activarCaos() {
+      caosActivo = !caosActivo;
+      document.body.classList.toggle("modo-caos", caosActivo);
+      if (caosActivo) {
+        soltarPacmans(25);
+        mostrarToast("☠️ MODO MAQUIAVÉLICO ACTIVADO >:v");
+      } else {
+        mostrarToast("Modo tranqui activado :v");
+      }
+    }
+
+    function huir() {
+      const btn = document.getElementById("btnBan");
+      const maxX = Math.max(window.innerWidth - 240, 20);
+      const maxY = Math.max(window.innerHeight - 80, 20);
+      btn.style.position = "fixed";
+      btn.style.left = Math.floor(Math.random() * maxX) + "px";
+      btn.style.top = Math.floor(Math.random() * maxY) + "px";
+      btn.style.zIndex = "999";
+      mostrarToast("¡No me puedes banear prro! :v");
+    }
+  </script>
+</body>
+</html>
